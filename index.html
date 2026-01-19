@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Responsabilidades y Privilegios</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+<script>
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+</script>
+</head>
+<body>
+
+    <section id="home" class="screen active">
+        <header>
+            <h1>Responsabilidades</h1>
+        </header>
+        <nav class="menu">
+            <button onclick="showScreen('acomodacion', 'blue')">
+                <i class="fas fa-user-tie blue-icon"></i> Acomodación
+            </button>
+            <button onclick="showScreen('plataforma', 'orange')">
+    <i class="fas fa-microphone-lines orange-icon"></i> Plataforma
+</button>
+            <button onclick="showScreen('microfonos', 'green')">
+                <i class="fas fa-microphone green-icon"></i> Micrófonos
+            </button>
+            <button onclick="showScreen('audiovideo', 'purple')">
+                <i class="fas fa-play-circle purple-icon"></i> Audio y Video
+            </button>
+        </nav>
+
+<div id="next-assignments" class="next-box">
+    <h3 class="next-title">Lo próximo</h3>
+    <div id="next-content">
+        <p style="color: #888; font-size: 14px;">Cargando próximas tareas...</p>
+    </div>
+</div>
+
+    </section>
+
+    <section id="detail" class="screen">
+        <header id="detail-header">
+            <button class="back-btn" onclick="showHome()"><i class="fas fa-arrow-left"></i></button>
+            <div class="header-content">
+                <i id="header-icon" class="fas"></i>
+                <h2 id="header-title">Título</h2>
+            </div>
+        </header>
+        <div id="cards-container" class="content">
+            </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
